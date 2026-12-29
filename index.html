@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PartnerNicon – бесплатные вебинары и курсы в Telegram</title>
+  <meta name="description" content="Бот @PartnerNicon_bot бесплатно пришлёт подборку вебинаров, мастер-классов и книг по заработку в интернете, партнёрскому маркетингу и нейросетям. 10 полезных сообщений, без спама.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PartnerNicon – бесплатные вебинары и курсы в Telegram">
+  <meta property="og:description" content="10 полезных материалов о заработке в интернете и нейросетях. По одному сообщению в день, без спама. Отписка словом «стоп».">
+  <meta property="og:url" content="https://otecnicon-sketch.github.io/partnernicon/">
+  <meta property="og:image" content="https://otecnicon-sketch.github.io/partnernicon/assets/og-cover.jpg">
+  <link rel="icon" type="image/png" href="assets/avatar.webp">
+  <style>
+    :root {
+      --bg: #050d21;
+      --bg-soft: #091631;
+      --card: rgba(16, 36, 79, 0.72);
+      --card-solid: #0d2148;
+      --line: rgba(151, 176, 236, 0.2);
+      --text: #f4f7ff;
+      --muted: #b5c3e6;
+      --gold: #ffc83d;
+      --gold-dark: #f0b000;
+      --blue: #2c63e8;
+      --green: #41d17a;
+      --radius: 20px;
+      --font: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 78% -8%, rgba(44, 99, 232, 0.38), transparent 62%),
+        radial-gradient(700px 430px at 8% 12%, rgba(255, 200, 61, 0.1), transparent 65%),
+        var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 13, 33, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 200, 61, 0.45);
+      background: #07142f;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 200, 61, 0.45);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .header-link:hover { background: var(--gold); color: #07142f; }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 15px 26px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn:focus-visible,
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(255, 200, 61, 0.8);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      color: #07142f;
+      background: linear-gradient(180deg, #ffd55f 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      box-shadow: 0 12px 30px rgba(240, 176, 0, 0.28);
+    }
+
+    .btn-primary:hover { box-shadow: 0 16px 36px rgba(240, 176, 0, 0.4); }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover { border-color: rgba(255, 200, 61, 0.6); background: rgba(255, 200, 61, 0.08); }
+
+    .btn-wide { width: 100%; }
+
+    /* Первый экран */
+    .hero { padding: 72px 0 76px; position: relative; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 200, 61, 0.11);
+      border: 1px solid rgba(255, 200, 61, 0.3);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.05rem, 4.5vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    h1 .accent { color: var(--gold); }
+
+    .lead {
+      margin: 0 0 28px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: clamp(1.04rem, 1.6vw, 1.2rem);
+    }
+
+    .lead strong { color: var(--text); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line);
+    }
+
+    .hero-meta span::before { content: "✓"; color: var(--green); font-weight: 700; }
+
+    /* Карточка-превью чата */
+    .hero-visual { position: relative; display: flex; justify-content: center; }
+
+    .glow {
+      position: absolute;
+      inset: 8% 2% auto;
+      height: 78%;
+      background: radial-gradient(closest-side, rgba(44, 99, 232, 0.55), transparent 72%);
+      filter: blur(24px);
+      z-index: 0;
+    }
+
+    .chat-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 370px);
+      padding: 18px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(20, 45, 98, 0.95), rgba(8, 22, 51, 0.96));
+      border: 1px solid rgba(151, 176, 236, 0.28);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      transform: rotate(1.2deg);
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chat-head img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold); }
+
+    .chat-head strong { display: block; font-size: 0.96rem; }
+
+    .chat-head span { display: block; font-size: 0.78rem; color: var(--green); }
+
+    .bubble {
+      max-width: 92%;
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      border-radius: 16px 16px 16px 5px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.9rem;
+      color: #e7edff;
+    }
+
+    .bubble-user {
+      margin-left: auto;
+      border-radius: 16px 16px 5px 16px;
+      background: rgba(44, 99, 232, 0.42);
+      color: #fff;
+    }
+
+    .bubble .bubble-link {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #07142f;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    /* Секции */
+    .section { padding: 72px 0; }
+
+    .section-alt {
+      background: linear-gradient(180deg, rgba(9, 22, 49, 0.2), rgba(9, 22, 49, 0.72));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head { max-width: 720px; margin-bottom: 34px; }
+
+    .section-head h2,
+    .benefit-text h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p { margin: 0; color: var(--muted); }
+
+    /* Список материалов */
+    .materials {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .materials li {
+      display: flex;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .materials li:hover { border-color: rgba(255, 200, 61, 0.42); transform: translateY(-2px); }
+
+    .materials .num {
+      flex: 0 0 auto;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.4;
+    }
+
+    .materials h3 { margin: 0 0 4px; font-size: 1.02rem; line-height: 1.3; }
+
+    .materials p { margin: 0 0 9px; color: var(--muted); font-size: 0.91rem; }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .tag-free { background: rgba(65, 209, 122, 0.14); color: #8df0b1; border: 1px solid rgba(65, 209, 122, 0.3); }
+    .tag-paid { background: rgba(255, 200, 61, 0.12); color: var(--gold); border: 1px solid rgba(255, 200, 61, 0.3); }
+    .tag-final { background: rgba(151, 176, 236, 0.12); color: var(--muted); border: 1px solid var(--line); }
+
+    /* Как работает */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .steps article {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .steps .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 16px;
+      border-radius: 13px;
+      background: rgba(255, 200, 61, 0.14);
+      border: 1px solid rgba(255, 200, 61, 0.34);
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .steps h3 { margin: 0 0 8px; font-size: 1.1rem; }
+
+    .steps p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Кому полезно + призыв */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 32px;
+      color: #dfe7fb;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 21px;
+      height: 21px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(65, 209, 122, 0.16);
+      border: 1px solid rgba(65, 209, 122, 0.35);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cta-card {
+      padding: 28px;
+      border-radius: 26px;
+      text-align: center;
+      background:
+        radial-gradient(240px 150px at 50% 0%, rgba(255, 200, 61, 0.18), transparent 70%),
+        linear-gradient(160deg, rgba(20, 45, 98, 0.95), rgba(8, 22, 51, 0.96));
+      border: 1px solid rgba(255, 200, 61, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .cta-card img {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      border: 2px solid var(--gold);
+    }
+
+    .cta-card h3 { margin: 0 0 8px; font-size: 1.35rem; }
+
+    .cta-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
+
+    .cta-card .btn + .btn { margin-top: 10px; }
+
+    /* Подвал */
+    .site-footer {
+      padding: 30px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner { display: grid; gap: 8px; }
+
+    .footer-inner strong { color: var(--text); }
+
+    .footer-note a { color: var(--gold); text-decoration: none; }
+    .footer-note a:hover { text-decoration: underline; }
+
+    /* Всплывающая подсказка */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 50;
+      transform: translate(-50%, 20px);
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #07142f;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Появление при загрузке */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-content > * { animation: rise 0.55s ease both; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.06s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.12s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.18s; }
+    .hero-content > *:nth-child(5) { animation-delay: 0.24s; }
+    .hero-visual { animation: rise 0.65s 0.16s ease both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* Планшет и телефон */
+    @media (max-width: 900px) {
+      .hero { padding: 50px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero-visual { justify-content: flex-start; }
+      .chat-card { transform: none; width: min(100%, 400px); }
+      .benefit-grid { grid-template-columns: 1fr; gap: 30px; }
+      .steps { grid-template-columns: 1fr; }
+      .materials { grid-template-columns: 1fr; }
+      .section { padding: 56px 0; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .header-inner { min-height: 62px; }
+      .brand span { font-size: 1rem; }
+      .header-link { padding: 8px 12px; font-size: 0.86rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .cta-card { padding: 22px 18px; }
+      .materials li { padding: 16px; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PartnerNicon, на главную">
+        <img src="assets/avatar.webp" alt="">
+        <span>PartnerNicon</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="https://t.me/PartnerNicon_bot" target="_blank" rel="noopener">Открыть бота</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Бесплатная подборка в Telegram</span>
+          <h1>Вебинары и курсы о заработке в интернете и <span class="accent">нейросетях</span></h1>
+          <p class="lead">Бот <strong>@PartnerNicon_bot</strong> пришлёт 10 полезных сообщений: бесплатные вебинары, мастер-классы, практикумы и книги. По одному сообщению в день, без спама.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/PartnerNicon_bot" target="_blank" rel="noopener">Открыть бота в Telegram <span aria-hidden="true">→</span></a>
+            <button class="btn btn-ghost" type="button" id="copyBtn" data-link="https://t.me/PartnerNicon_bot">Скопировать ссылку</button>
+          </div>
+          <div class="hero-meta">
+            <span>Бесплатно</span>
+            <span>Без спама</span>
+            <span>Отписка словом «стоп»</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="chat-card">
+            <div class="chat-head">
+              <img src="assets/avatar.webp" alt="">
+              <div>
+                <strong>PartnerNicon_bot</strong>
+                <span>бот онлайн</span>
+              </div>
+            </div>
+            <div class="bubble">Здравствуйте! Я ваш личный проводник в мир онлайн-обучения. Подбираю проверенные бесплатные материалы: вебинары, мастер-классы, практикумы и книги.</div>
+            <div class="bubble bubble-user">Что внутри?</div>
+            <div class="bubble">Первый материал уже готов: тренинг «Рекомендуй и зарабатывай».<br><span class="bubble-link">Зарегистрироваться</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="materials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Что внутри</span>
+          <h2>10 полезных сообщений в воронке</h2>
+          <p>Восемь бесплатных материалов, один платный курс по желанию и финальный совет. Первый материал приходит сразу после запуска бота.</p>
+        </div>
+        <ol class="materials">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <h3>Тренинг «Рекомендуй и зарабатывай»</h3>
+              <p>Владислав Челпаченко: основы партнёрского маркетинга, первые комиссионные и типичные ошибки новичков.</p>
+              <span class="tag tag-free">Бесплатно</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <h3>Вебинар «Вторая зарплата за 30 минут в день»</h3>
+              <p>Дмитрий Батухтин: как построить систему дохода в соцсетях без блогерства и своего продукта.</p>
+              <span class="tag tag-free">Бесплатно</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <h3>Мастер-класс «Правильный старт в партнёрках»</h3>
+              <p>Дмитрий Гид: простая стратегия быстрого заработка на партнёрских программах с нуля.</p>
+              <span class="tag tag-free">Бесплатно</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <div>
+              <h3>Практикум «Лёгкий старт в нейросетях для новичков»</h3>
+              <p>Дмитрий Дьяков: 3 дня практики с ChatGPT, Midjourney и другими нейросетями для первых услуг.</p>
+              <span class="tag tag-free">Бесплатно</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">05</span>
+            <div>
+              <h3>Мастер-класс «База нейросетей 2026»</h3>
+              <p>Евгения Зеленова: 10 базовых ИИ-сервисов для текста, изображений, видео и повседневных задач.</p>
+              <span class="tag tag-free">Бесплатно</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">06</span>
+            <div>
+              <h3>Видеокурс «Как начать зарабатывать на партнёрских программах?»</h3>
+              <p>Евгений Вергус: бесплатный видеокурс для знакомства с партнёрскими программами.</p>
+              <span class="tag tag-free">Бесплатно</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">07</span>
+            <div>
+              <h3>Книга «Партнёрский маркетинг: от старта до первых продаж»</h3>
+              <p>Ирина Фрейд: пошаговая система заработка в интернете, подписная страница и база подписчиков.</p>
+              <span class="tag tag-free">Бесплатно</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">08</span>
+            <div>
+              <h3>Инструкция «5 шагов к первым продажам на партнёрках»</h3>
+              <p>Яна Терехина: короткий план действий от оформления страницы до первых продаж.</p>
+              <span class="tag tag-free">Бесплатно</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">09</span>
+            <div>
+              <h3>Курс «Архитектор интеллектуальных ботов»</h3>
+              <p>Школа ботов TWIN: 3 недели, 59 уроков. Подойдёт тем, кто хочет расти быстрее и готов заниматься платно.</p>
+              <span class="tag tag-paid">Платно, от 100 ₽</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">10</span>
+            <div>
+              <h3>Финальное сообщение с советом</h3>
+              <p>Итоги подборки и короткий совет, что делать дальше. После него бот завершает воронку.</p>
+              <span class="tag tag-final">Финал</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Как это работает</span>
+          <h2>Три простых шага</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <span class="step-num">1</span>
+            <h3>Открой бота</h3>
+            <p>Нажми кнопку и запусти @PartnerNicon_bot в Telegram.</p>
+          </article>
+          <article>
+            <span class="step-num">2</span>
+            <h3>Получи первый материал</h3>
+            <p>Бот поздоровается и сразу пришлёт первый бесплатный материал с кнопкой «Зарегистрироваться».</p>
+          </article>
+          <article>
+            <span class="step-num">3</span>
+            <h3>Забирай по одному в день</h3>
+            <p>Следующие материалы приходят по расписанию, примерно на 19 дней. Не понравится, напиши «стоп».</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container benefit-grid">
+        <div class="benefit-text">
+          <span class="eyebrow">Кому полезно</span>
+          <h2>Если хочешь учиться и пробовать новое</h2>
+          <ul class="check-list">
+            <li>Присматриваешься к заработку в интернете и партнёрским программам</li>
+            <li>Хочешь разобраться в нейросетях и применять их в работе</li>
+            <li>Ищешь бесплатные вебинары, мастер-классы и практикумы</li>
+            <li>Готов учиться в своём темпе, без привязки ко времени</li>
+          </ul>
+        </div>
+        <aside class="cta-card">
+          <img src="assets/avatar.webp" alt="Логотип PartnerNicon">
+          <h3>Начни прямо сейчас</h3>
+          <p>Первое сообщение придёт сразу после запуска бота.</p>
+          <a class="btn btn-primary btn-wide" href="https://t.me/PartnerNicon_bot" target="_blank" rel="noopener">Открыть @PartnerNicon_bot</a>
+          <a class="btn btn-ghost btn-wide" href="https://t.me/share/url?url=https%3A%2F%2Ft.me%2FPartnerNicon_bot" target="_blank" rel="noopener">Поделиться с другом</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>PartnerNicon</strong> · подборка полезных материалов в Telegram</div>
+      <div class="footer-note">Материалы предоставляются образовательной платформой ИнфоХит. Ссылки в боте партнёрские. <a href="https://t.me/PartnerNicon_bot" target="_blank" rel="noopener">@PartnerNicon_bot</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById("copyBtn");
+      var toast = document.getElementById("toast");
+      var timer;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+      copyBtn.addEventListener("click", function () {
+        var link = copyBtn.getAttribute("data-link");
+        function done() { showToast("Ссылка скопирована"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = link;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { showToast("Не удалось скопировать, скопируй вручную: " + link); }
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
